@@ -1,0 +1,51 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: cropdeal-api
+  datasource:
+    url: jdbc:postgresql://localhost:5432/cropdeal
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  # ---------------------------------------------------------------------------
+  # SMTP is intentionally disabled: no credentials configured.
+  # To enable email notifications (welcome + login emails):
+  #   1. Uncomment the mail block below and fill in your Gmail app password.
+  #   2. Set app.mail.enabled: true further down.
+  # ---------------------------------------------------------------------------
+  # mail:
+  #   host: smtp.gmail.com
+  #   port: 587
+  #   username: <your-email>
+  #   password: <your-app-password>
+  #   properties:
+  #     mail:
+  #       smtp:
+  #         auth: true
+  #         starttls:
+  #           enable: true
+
+app:
+  jwt:
+    secret: "cropdeal-dev-secret-change-me-0123456789-abcdefghijklmnopqrstuvwxyz"
+    issuer: cropdeal-api
+    expiry-minutes: 90
+  razorpay:
+    key-id: rzp_test_placeholder
+    key-secret: placeholder_secret
+  mail:
+    enabled: false
+  cors:
+    allowed-origin: http://localhost:3000
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
